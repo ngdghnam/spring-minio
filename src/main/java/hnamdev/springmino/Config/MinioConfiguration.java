@@ -10,7 +10,7 @@ import org.springframework.context.annotation.Configuration;
 
 @Data
 @Configuration
-@ConfigurationProperties(prefix = "minio")
+@ConfigurationProperties(prefix = "integration.minio")
 public class MinioConfiguration {
 
     @Value("${integration.minio.endpoint}")

@@ -19,3 +19,4 @@ integration:
     access-key: fsedegrayhnam
     secret-key: fsedegrayhnam11122004
     endpoint: http://localhost:9001
+    bucket-name: first-storage-project

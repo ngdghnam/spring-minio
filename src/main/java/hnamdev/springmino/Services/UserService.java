@@ -1,5 +1,6 @@
 package hnamdev.springmino.Services;
 
+import hnamdev.springmino.Config.MinioConfiguration;
 import hnamdev.springmino.Entities.User;
 import hnamdev.springmino.Repositories.Users;
 import hnamdev.springmino.Requests.UserCreationRequest;
@@ -8,6 +9,7 @@ import hnamdev.springmino.Util.MinioUtil;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -15,7 +17,12 @@ import org.springframework.stereotype.Service;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class UserService {
     Users userRepo;
-    MinioUtil minoUtil;
+
+    @Autowired
+    private MinioUtil minioUtils;
+
+    @Autowired
+    private MinioConfiguration minioConfiguration;
 
     public UserResponse create(UserCreationRequest request) {
         // Create User entity from request
