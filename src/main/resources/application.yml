@@ -1,0 +1,21 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /spring-minio
+
+spring:
+  datasource:
+    url: ${DB_CONNECTION:jdbc:mysql://localhost:3307/spring_minio}
+    driverClassName: "com.mysql.cj.jdbc.Driver"
+    password: ${DB_PASSWORD:fsedegrayhnam11122004}
+    username: ${DB_USER:root}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+
+integration:
+  minio:
+    access-key: fsedegrayhnam
+    secret-key: fsedegrayhnam11122004
+    endpoint: http://localhost:9001
